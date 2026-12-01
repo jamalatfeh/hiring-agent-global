@@ -81,6 +81,12 @@ def test_validator_requires_cefr_for_non_english():
         if r.get("check_type") == "language": r["params"].pop("full_license_cefr")
     with pytest.raises(logic.RulesError, match="full_license_cefr"): logic.validate_rules(bad, "bad")
 
+def test_validator_rejects_requires_recognition_status_without_flag():
+    bad = copy.deepcopy(RULES["germany"])
+    bad["corridor"]["uses_recognition_status"] = False
+    with pytest.raises(logic.RulesError, match="uses_recognition_status"):
+        logic.validate_rules(bad, "bad")
+
 def test_no_silent_skill_profile_fallback():
     with pytest.raises(KeyError, match="specialty"): logic.score_candidate(cand(), dict(JOB, specialty="theatre"), TEXT, DHA)
 

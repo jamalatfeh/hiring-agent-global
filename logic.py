@@ -76,6 +76,11 @@ def validate_rules(rules, name="rules"):
         for k in ("id", "name", "region", "regulator_short", "target_language", "data_protection"):
             if not rules["corridor"].get(k): e(f"corridor.{k} is required")
         if not isinstance(rules["corridor"].get("uses_recognition_status", False), bool): e("corridor.uses_recognition_status must be true or false")
+        # A visa rule that filters on recognition_status needs the extraction step to fill that field.
+        # If the flag is false or missing, extraction returns "not_stated" for every candidate and the rule never fires.
+        if any((r.get("params") or {}).get("requires", {}).get("recognition_status") for r in rules.get("visa_rules", [])):
+            if not rules["corridor"].get("uses_recognition_status"):
+                e("a visa rule requires recognition_status, so corridor.uses_recognition_status must be true")
         ex = ng.get("exempt_groups")
         if not isinstance(ex, list): e("nationality_groups.exempt_groups must be a list (it may be empty)")
         else:
