@@ -177,12 +177,12 @@ def pipeline(run, job_text, resumes, lang, q, corridor=DEFAULT_CORRIDOR):
         if held: log("5 Draft outreach", ", ".join(held), "no draft: resume flagged for instruction-like text, manual review required", "held")
         def draft(r):
             steps = [re.sub(r"\s*\[[A-Z]+-[A-Z]+-\d+\]$", "", s) for s in r["cred"]["missing"] + r["cred"]["needs_verification"] + r["cred"]["advisory"]]
-            d = ask(f"Write a short, warm outreach email from the recruiter in {lang_name}. Mention the role and one relevant experience point. Say this is an invitation to continue the process, not a job offer. "
-                    "Ask for the specific documents listed in next_steps, in plain words. Do not mention nationality, visa status or scores. Do not promise employment or visa outcomes. "
+            d = ask(f"Write a short, warm outreach email from the recruiter in {lang_name}. Mention the role and one relevant experience point (if the candidate has one of the job's required skills, mention that; otherwise mention their clinical experience, not an unrelated skill). Say this is an invitation to continue the process, not a job offer. "
+                    "Include every item in next_steps, rewritten as a polite request in your own words; do not copy their exact wording or the bracketed rule IDs. Do not omit any item. Do not mention nationality, visa status or scores. Do not promise employment or visa outcomes. "
                     + ("Mention that sponsorship details will be shared as the process advances. " if str(job["sponsorship_offered"]).lower().startswith("y") else "")
                     + "Sign as [Recruiter name].",
                     json.dumps({"job": {k: job[k] for k in ("title", "hospital")}, "candidate": {"name": r["cand"]["name"], "skills": r["cand"]["skills"][:6], "icu_years": r["cand"]["icu_years"]}, "next_steps": steps}), Msg)
-            w = logic.check_draft(d.message)
+            w = logic.check_draft(d.message, steps)
             log("5 Draft outreach", r["cand"]["name"], "draft saved (not sent)" + (f"; review: contains {w}" if w else ""))
             return {"id": r["id"], "name": r["cand"]["name"], "message": d.message, "warnings": w, "lang": lang}
         with ThreadPoolExecutor(3) as ex: D = list(ex.map(draft, pool))

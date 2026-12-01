@@ -375,4 +375,10 @@ def verify_chain(entries):
 def now(): return datetime.now().isoformat(timespec="seconds")
 
 FORBIDDEN = re.compile(r"guarantee|you (are|have been) (hired|selected|shortlisted for an offer)|job offer is|nationalit|your visa will", re.I)
-def check_draft(msg): return sorted({m.group(0).lower() for m in FORBIDDEN.finditer(msg)})
+def check_draft(msg, next_steps=None):
+    """Return a list of review warnings for a drafted outreach email.
+    The next_steps heuristic is a cheap 'the model dropped a bullet' guard, not a guarantee."""
+    warns = sorted({m.group(0).lower() for m in FORBIDDEN.finditer(msg)})
+    if next_steps and len(msg) < 50 * len(next_steps):
+        warns.append("draft may be missing some next steps")
+    return warns
