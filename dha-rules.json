@@ -1,0 +1,191 @@
+{
+  "version": "2026.10.30",
+  "_note": "Rules are data, not code. A rule with last_verified = null is shown in the UI as UNVERIFIED. Only mark a rule verified after you have checked it against the official regulator page in source_url.",
+  "corridor": {
+    "id": "uae",
+    "name": "UAE (Dubai, DHA)",
+    "region": "GCC",
+    "regulator_short": "DHA",
+    "target_language": "English",
+    "data_protection": "UAE PDPL"
+  },
+  "scoring": {
+    "_note": "Employer policy weights. Configurable. Not validated against recruiter judgement.",
+    "skills": 35,
+    "credentials": 35,
+    "experience": 30,
+    "missing_penalty": 10,
+    "verify_penalty": 0
+  },
+  "skill_profiles": {
+    "_note": "Role competency patterns (regex alternatives, case-insensitive). Matched against the resume text. Coverage of 6 patterns = full skills score.",
+    "icu": [
+      "ventilator|ventilation",
+      "crrt|renal replacement|dialysis",
+      "sepsis",
+      "central venous|central line|cvc",
+      "haemodynamic|hemodynamic|arterial line|invasive monitoring",
+      "abg|blood gas",
+      "ecmo",
+      "post-?operative|post-?op",
+      "critical care|intensive care",
+      "acls|bls|resuscitation"
+    ]
+  },
+  "english_medium_countries": {
+    "_note": "HEURISTIC ONLY. A match produces an advisory (confirm instruction language), never a pass.",
+    "list": [
+      "united kingdom",
+      "uk",
+      "ireland",
+      "united states",
+      "usa",
+      "canada",
+      "australia",
+      "new zealand",
+      "india",
+      "nigeria",
+      "ghana",
+      "kenya",
+      "uganda",
+      "south africa",
+      "philippines",
+      "singapore",
+      "zimbabwe",
+      "zambia",
+      "malawi"
+    ]
+  },
+  "nationality_groups": {
+    "uae": [
+      "emirati",
+      "uae",
+      "united arab emirates"
+    ],
+    "gcc": [
+      "saudi",
+      "kuwaiti",
+      "kuwait",
+      "bahraini",
+      "bahrain",
+      "qatari",
+      "qatar",
+      "omani",
+      "oman"
+    ],
+    "exempt_groups": [
+      "uae",
+      "gcc"
+    ]
+  },
+  "credential_rules": [
+    {
+      "id": "RN-DXB-001",
+      "topic": "Primary Source Verification (PSV)",
+      "requirement": "Applicant must submit required documents (qualification, experience, license, good standing) to the DHA's delegated Primary Source Verification (PSV) agency (DataFlow) and receive a positive result.",
+      "regulator": "Dubai Health Authority (DHA)",
+      "source_type": "official",
+      "source_url": "https://dha.gov.ae/uploads/122024/Manual%20for%20Licensing%20Healthcare%20professionals-202420241212775.pdf",
+      "last_verified": "2026-10-21",
+      "verified_by": "Jamal Atfeh"
+    },
+    {
+      "id": "RN-DXB-002",
+      "topic": "Nursing Degree Level",
+      "requirement": "Applicant must hold a Bachelor of Science in Nursing (BSN) or equivalent degree from a recognized university. Certificate must be attested.",
+      "regulator": "Dubai Health Authority (DHA)",
+      "source_type": "official",
+      "source_url": "https://dha.gov.ae/en/services/details?id=245",
+      "last_verified": "2026-10-21",
+      "verified_by": "Jamal Atfeh"
+    },
+    {
+      "id": "RN-DXB-003",
+      "topic": "Minimum Clinical Experience (DHA minimum)",
+      "requirement": "Applicant must have a minimum of two (2) years of clinical experience as a Registered Nurse after graduation. Experience must be verified. Note: the employer may require more (this job asks for 3+ ICU years); that employer requirement is scored separately and is not a DHA rule.",
+      "params": {
+        "min_years": 2
+      },
+      "regulator": "Dubai Health Authority (DHA)",
+      "source_type": "secondary",
+      "source_url": "https://wheretoemigrate.io/blog/can-i-move-to-uae-as-nurse",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "Replace source_url with the official DHA page that states the experience requirement, then set last_verified."
+    },
+    {
+      "id": "RN-DXB-004",
+      "topic": "English Language Evidence",
+      "requirement": "Applicant must provide proof of English proficiency (e.g., IELTS, TOEFL) if their nursing qualification was not taught in English.",
+      "regulator": "Dubai Health Authority (DHA)",
+      "source_type": "secondary",
+      "source_url": "https://wheretoemigrate.io/blog/can-i-move-to-uae-as-nurse",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "Replace source_url with the official DHA page that states the English requirement and exemptions, then set last_verified."
+    },
+    {
+      "id": "RN-DXB-005",
+      "topic": "Professional Exam (CBT)",
+      "requirement": "Applicant must pass the DHA Computer Based Testing (CBT) assessment (Prometric exam) for nurses. Maximum 3 attempts.",
+      "regulator": "Dubai Health Authority (DHA)",
+      "source_type": "official",
+      "source_url": "https://www.dha.gov.ae/sheryan/wps/portal/home/services-professional/service-description?CATALOGUE_TYPE=PROFESSIONAL&scode=NRG",
+      "last_verified": "2026-10-21",
+      "verified_by": "Jamal Atfeh"
+    },
+    {
+      "id": "RN-DXB-006",
+      "topic": "Good Standing Certificate (GSC)",
+      "requirement": "Applicant must provide a Good Standing Certificate from their home country's nursing regulator. The GSC must be valid and not older than six (6) months at the time of application.",
+      "regulator": "Dubai Health Authority (DHA)",
+      "source_type": "official",
+      "source_url": "https://dha.gov.ae/en/services/details?id=245",
+      "last_verified": "2026-10-21",
+      "verified_by": "Jamal Atfeh"
+    }
+  ],
+  "visa_rules": [
+    {
+      "id": "VISA-DXB-001",
+      "topic": "Employment Visa Sponsorship",
+      "requirement": "A standard UAE employment visa requires a job offer and sponsorship from a legally established UAE employer. The employer applies for the work permit through the Ministry of Human Resources and Emiratisation (MOHRE).",
+      "regulator": "UAE Government (MOHRE / GDRFA)",
+      "source_type": "official",
+      "source_url": "https://uaesupremecouncil.org/information-and-services/business/doing-business-on-the-mainland/recruiting-on-the-mainland-.html",
+      "last_verified": "2026-10-21",
+      "verified_by": "Jamal Atfeh"
+    },
+    {
+      "id": "VISA-DXB-002",
+      "topic": "Approval Letter for Nurses",
+      "requirement": "For professions like nurses, a letter of approval issued by the entity concerned (e.g., DHA) is required as part of the work permit application.",
+      "regulator": "UAE Government (MOHRE)",
+      "source_type": "official",
+      "source_url": "https://uaesupremecouncil.org/information-and-services/business/doing-business-on-the-mainland/recruiting-on-the-mainland-.html",
+      "last_verified": "2026-10-21",
+      "verified_by": "Jamal Atfeh"
+    },
+    {
+      "id": "VISA-DXB-003",
+      "topic": "Visa Processing Time",
+      "requirement": "The standard employment visa process (after work permit approval) typically takes 2-6 weeks, which includes medical fitness tests, Emirates ID application, and visa stamping. Licensing (DHA registration) takes 4-8 weeks.",
+      "params": {
+        "licensing_weeks": [
+          4,
+          8
+        ],
+        "visa_weeks": [
+          2,
+          6
+        ]
+      },
+      "regulator": "UAE Government / DHA",
+      "source_type": "secondary",
+      "source_url": "https://wheretoemigrate.io/blog/can-i-move-to-uae-as-nurse",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "Replace with an official processing-time source or keep as an unverified estimate."
+    }
+  ]
+}

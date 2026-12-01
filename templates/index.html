@@ -1,0 +1,93 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SummitATS Hiring Agent</title>
+<style>
+:root{--ink:#12151c;--p:#1a1f29;--p2:#212835;--paper:#f1efe6;--b:#d6ac52;--s:#9aa1ad;--ok:#7fbf9e;--bad:#e8a79c;--line:#333b48}
+*{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font:14px/1.5 Inter,Arial,sans-serif}main{max-width:1020px;margin:auto;padding:24px 16px 60px}
+h1{font-family:Georgia,serif;margin:0 0 4px;font-size:30px}.sub{color:var(--s);margin-bottom:14px}.pills span{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:3px 10px;margin:0 6px 6px 0;font-size:12px;color:var(--s)}.pills b{color:var(--b)}
+.box{background:var(--p);border:1px solid var(--line);border-radius:10px;padding:16px;margin:14px 0}
+textarea,select{width:100%;background:var(--ink);color:var(--paper);border:1px solid var(--line);border-radius:6px;padding:10px;font:inherit}textarea{height:120px}select{width:auto;padding:7px}
+button{background:var(--b);color:#12151c;border:0;border-radius:6px;padding:9px 14px;font-weight:600;cursor:pointer;margin:4px 6px 0 0}button.g{background:none;color:var(--b);border:1px solid var(--b)}button:disabled{opacity:.5;cursor:wait}
+label.c{display:flex;gap:8px;align-items:flex-start;color:var(--s);font-size:13px;margin:10px 0}
+.tag{display:inline-block;font:11px monospace;padding:2px 7px;border-radius:3px;background:#2a303c;margin:3px 4px 0 0}.ok{color:var(--ok)}.bad{color:var(--bad)}.w{color:var(--b)}.mut{color:var(--s)}
+.score{font:700 34px monospace;color:var(--b);float:right;text-align:right}.score small{display:block;font-size:10px;color:var(--s);font-weight:400}
+.log{font:11px monospace;color:var(--s);max-height:220px;overflow:auto;white-space:pre-wrap}
+.bar{display:flex;height:8px;border-radius:4px;overflow:hidden;background:#2a303c;margin:8px 0 2px}.bar i{display:block;height:100%}
+.steps{display:flex;gap:6px;margin:8px 0}.steps div{flex:1;height:4px;background:#2a303c;border-radius:2px}.steps div.on{background:var(--b)}
+.rule{display:inline-block;font:10px monospace;border:1px solid var(--line);border-radius:3px;padding:1px 5px;margin:2px 3px 0 0;color:var(--s);text-decoration:none}.rule.un{border-color:var(--b);color:var(--b)}
+.card{border-left:3px solid var(--b)}.card.flag{border-left-color:var(--bad)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:760px){.grid{grid-template-columns:1fr}.score{font-size:26px}}
+ul{margin:4px 0 8px;padding-left:18px}li{margin:2px 0}.vis{background:var(--p2);border-radius:8px;padding:10px;margin-top:10px}
+.banner{background:#2a2414;border:1px solid #5a4a1e;color:#e8d8a8;border-radius:8px;padding:10px 12px;margin:10px 0;font-size:13px}
+</style></head><body><main>
+<h1>SummitATS Hiring Agent</h1>
+<div class="sub">Credential-aware screening for international nurse roles in <span id="where">Dubai</span>. Decision support only: a human decides, and nothing is sent without approval.</div>
+<div class="pills"><span><b>Blind</b> ranking: no name, nationality or visa</span><span><b>Rules</b> cited per flag</span><span><b>Injection</b> defence</span><span><b>Audit</b> hash-chained</span><span><b>Consent</b> and purge</span></div>
+
+<div class="box"><b>0. Destination</b> <select id="corridor" onchange="corr()"></select> <span id="cinfo" class="mut"></span><div id="cwarn"></div></div>
+<div class="box"><b>1. Job description</b><textarea id="job" placeholder="Paste the job, or load the sample"></textarea>
+<p><b>2. Resumes</b> (PDF / DOCX / TXT, up to 8) <input type="file" id="files" multiple></p>
+<label class="c"><input type="checkbox" id="consent"><span>I confirm candidates have been informed and I have a lawful basis to process their resumes (<span id="dp">UAE PDPL</span>). Contact details are removed before AI processing and run data is deleted after 1 hour or on request.</span></label>
+<div>Outreach language: <select id="lang"><option value="en">English</option><option value="ar">العربية (Arabic)</option></select>
+<button onclick="run(0)" id="go">Screen candidates</button><button class="g" onclick="run(1)" id="demo">Run demo (6 sample resumes, UAE only)</button><button class="g" onclick="sample()">Load sample job</button></div></div>
+
+<div class="box" id="prog" style="display:none"><b id="stepname"></b><div class="steps" id="steps"></div><div class="log" id="live"></div></div>
+<div id="fail"></div><div id="res"></div><div id="queue"></div>
+<div class="box" id="auditbox" style="display:none"><b>Audit log</b> <span id="chain" class="mut"></span><br>
+<button class="g" onclick="dl()">Download JSON</button><button class="g" onclick="vf()">Verify integrity</button><button class="g" onclick="purge()">Delete run data</button><div class="log" id="audit"></div></div>
+<div class="box mut" style="font-size:12px"><b>Limits.</b> Visa and timing figures are estimates from the rules file of the selected destination. Rules marked UNVERIFIED are not yet confirmed against an official regulator page. Score weights are employer policy, not validated against recruiter outcomes. English-medium detection is a heuristic. Resume contents are never treated as instructions.</div>
+</main>
+<script>
+let RUN=null,LOG=[],DATA=null,CORR=[],FALLBACK=false;const $=i=>document.getElementById(i);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function cur(){return CORR.find(c=>c.id==$('corridor').value)||{}}
+async function init(){try{CORR=await (await fetch('/corridors')).json()}catch(e){FALLBACK=true;CORR=[{id:'uae',name:'UAE (Dubai, DHA)',target_language:'English',data_protection:'UAE PDPL',region:'GCC'}]}
+const by={};CORR.forEach(c=>(by[c.region]=by[c.region]||[]).push(c));
+$('corridor').innerHTML=Object.keys(by).map(r=>`<optgroup label="${esc(r)}">`+by[r].map(c=>`<option value="${esc(c.id)}">${esc(c.name)}</option>`).join('')+'</optgroup>').join('');
+$('corridor').value='uae';corr()}
+function corr(){const c=cur();$('where').textContent=c.name||'';$('dp').textContent=c.data_protection||'';
+$('cwarn').innerHTML=FALLBACK?'<div class="banner">Could not load the destination list from the server. Only the UAE is offered and its rule status is unknown here. Reload before screening.</div>':'';
+$('cinfo').textContent=c.rules?`${c.rules} rules, ${c.rules-c.unverified_rules} verified`:'';
+if(!FALLBACK)$('cwarn').innerHTML=c.unverified_rules>0?`<div class="banner">${c.unverified_rules} of ${c.rules} rules for this destination are <b>UNVERIFIED drafts</b>. Use the output to plan, not to decide, until counsel has confirmed them against the official sources.</div>`:'';
+$('demo').disabled=c.id!='uae';$('demo').title=c.id!='uae'?'The sample resumes are written for the UAE corridor':''}
+function sample(){const c=cur(),l=c.target_language||'English';$('job').value="Registered Nurse - ICU, Example Hospital ("+(c.name||'Dubai')+").\nRequirements: Bachelor of Nursing, 3+ years ICU experience, valid nursing licence, "+l+" proficiency, willing to relocate.\nKey skills: mechanical ventilation, CRRT, sepsis management, central lines, haemodynamic monitoring.\nVisa sponsorship offered. Language of work: "+l+"."}
+async function run(demo){if(!$('consent').checked)return alert('Please confirm candidate consent / lawful basis first.');
+const f=$('files').files;if(!demo&&(!$('job').value.trim()||!f.length))return alert('Add a job description and resumes, or run the demo');
+const fd=new FormData();fd.append('job',$('job').value);fd.append('lang',$('lang').value);fd.append('corridor',$('corridor').value);fd.append('consent','yes');if(demo)fd.append('demo','1');else[...f].slice(0,8).forEach(x=>fd.append('resumes',x));
+$('prog').style.display='block';$('live').textContent='';$('res').innerHTML='';$('queue').innerHTML='';$('fail').innerHTML='';LOG=[];$('go').disabled=$('demo').disabled=true;$('stepname').textContent='Starting...';steps(0);
+try{const r=await fetch('/screen',{method:'POST',body:fd});if(!r.ok){const j=await r.json();throw new Error(j.error||r.status)}
+const rd=r.body.getReader(),dec=new TextDecoder();let buf='';
+while(true){const{done,value}=await rd.read();if(done)break;buf+=dec.decode(value,{stream:true});let i;while((i=buf.indexOf('\n'))>=0){const line=buf.slice(0,i);buf=buf.slice(i+1);if(line.trim())handle(JSON.parse(line))}}}
+catch(e){$('stepname').innerHTML='<span class=bad>Error: '+esc(e.message)+'</span>'}$('go').disabled=false;$('demo').disabled=cur().id!='uae'}
+function steps(n){$('steps').innerHTML=[1,2,3,4,5].map(i=>`<div class="${i<=n?'on':''}"></div>`).join('')}
+function handle(ev){if(ev.type=='step'){$('stepname').textContent='Step '+ev.n+'/5: '+ev.label;steps(ev.n)}
+if(ev.type=='log'){LOG.push(ev.e);$('live').textContent+=ev.e.time.slice(11)+'  '+ev.e.step+': '+ev.e.output+'\n';$('live').scrollTop=1e9}
+if(ev.type=='error')$('stepname').innerHTML='<span class=bad>Error: '+esc(ev.msg)+'</span>';
+if(ev.type=='result'){RUN=ev.run;DATA=ev;$('stepname').textContent='Done';steps(5);show(ev)}}
+const li=a=>a.length?'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'';
+function chips(ids,R){return ids.map(i=>{const m=R[i]||{};return `<a class="rule ${m.verified?'':'un'}" href="${esc(m.source_url||'#')}" target="_blank" rel="noopener" title="${esc(m.topic||'')} ${m.verified?'(verified)':'(UNVERIFIED: check official source)'}">${esc(i)}${m.verified?'':' *'}</a>`}).join('')}
+function show(d){const W=d.scoring,R=d.rules;
+$('fail').innerHTML=(d.failed||[]).map(f=>`<div class="box card flag"><b class=bad>Not processed: ${esc(f.file)}</b><div class=mut>${esc(f.reason)}. Review this resume manually.</div></div>`).join('');
+$('res').innerHTML=`<div class="box"><b>${esc(d.job.title)}</b> <span class=mut>${esc(d.job.hospital)}; ${esc((d.corridor||{}).name||'')}; ${d.candidates.length} ranked; scoring: ${d.rank_mode}</span></div>`+d.candidates.map((c,i)=>{const b=c.breakdown,v=c.visa;
+return `<div class="box card ${c.injection?'flag':''}"><span class="score" id="sc${i}">${c.score}<small>/100</small></span><b style="font-size:16px">#${i+1} ${esc(c.cand.name)}</b> <span class=mut>${esc(c.file)}</span>
+${c.injection?`<div class="banner" style="border-color:#7a3b32;background:#2a1a17;color:#f0c4bb">Instruction-like text found in this resume ("${esc(c.injection)}"). It was treated as data, ignored, and no outreach draft was created. Review manually.</div>`:''}
+<div class="bar"><i style="width:${b.skills}%;background:#6ea8d9" title="skills"></i><i style="width:${b.credentials}%;background:#7fbf9e" title="credentials"></i><i style="width:${b.experience}%;background:#d6ac52" title="experience"></i></div>
+<div><span class=tag>skills ${b.skills}/${W.skills}</span><span class=tag>credentials ${b.credentials}/${W.credentials}</span><span class=tag>experience ${b.experience}/${W.experience}</span><span class=tag>${esc(c.rank_mode)}</span></div>
+<p>${esc(c.explanation)}</p>
+<div class="grid"><div><b class=ok>Met</b>${li(c.cred.met)}<b class=bad>Missing</b>${li(c.cred.missing)}</div><div><b class=w>To verify</b>${li(c.cred.needs_verification)}<b class=mut>Next steps</b>${li(c.cred.advisory)}</div></div>
+${c.cred.notes?`<div class=mut><i>${esc(c.cred.notes)}</i></div>`:''}
+<div class="vis"><b>Visa flag</b> <span class=mut>(not used in score; estimate only; basis: ${esc(v.basis)})</span><br>Sponsorship: ${esc(v.sponsorship_required)}<br>Timeline: ${esc(v.processing_estimate)}<br>Blockers: ${esc(v.blockers.join('; ')||'none')}</div>
+<div style="margin-top:8px"><span class=mut>Rules:</span> ${chips(c.cred.rule_ids.concat(v.rule_ids),R)}</div>
+${c.unverified.length?`<div class=w style="font-size:12px">* Unverified rules used: ${esc(c.unverified.join(', '))}. Confirm with the regulator.</div>`:''}
+<button class=g onclick="ov(${i})">Override score</button></div>`}).join('');
+$('queue').innerHTML='<div class=box><b>Approval queue</b> <span class=mut>(nothing is sent in this prototype)</span>'+(d.drafts.length?d.drafts.map((x,i)=>`<div class="box" id="dr${i}"><b>${esc(x.name)}</b>${x.warnings.length?` <span class=bad>review wording: ${esc(x.warnings.join(', '))}</span>`:''}<textarea dir="auto" id="m${i}">${esc(x.message)}</textarea>
+<button onclick="act(${i},'APPROVED and SENT (simulated)')">Approve and send</button><button class=g onclick="act(${i},'Edited draft')">Save edit</button><button class=g onclick="act(${i},'Dismissed');$('dr${i}').remove()">Dismiss</button></div>`).join(''):'<div class=mut>No drafts.</div>')+'</div>';
+$('auditbox').style.display='block';draw()}
+function draw(){$('audit').textContent=LOG.map(e=>e.time+'  '+e.step+' | '+e.input+' | '+e.output+'  #'+(e.hash||'').slice(0,8)).join('\n')}
+async function ev(action,detail){const r=await fetch('/event',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({run:RUN,action,detail})});if(r.ok){LOG.push(await r.json());draw()}}
+function act(i,a){ev(a,'draft '+(i+1)+': '+DATA.drafts[i].name);alert(a)}
+function ov(i){const c=DATA.candidates[i],s=prompt('New score for '+c.cand.name+' (0-100). Current: '+c.score);if(s===null)return;const n=Number(s);if(!Number.isInteger(n)||n<0||n>100)return alert('Enter a whole number 0-100');
+const why=prompt('Reason (required):');if(!why||!why.trim())return alert('A reason is required');$('sc'+i).innerHTML=n+'*<small>overridden</small>';ev('Score override',`${c.cand.name}: ${c.score} -> ${n}. Reason: ${why}`)}
+async function vf(){if(!RUN)return;const j=await (await fetch('/verify/'+RUN)).json();$('chain').textContent=j.ok?`Chain intact (${j.entries} entries)`:'CHAIN BROKEN';$('chain').className=j.ok?'ok':'bad'}
+async function purge(){if(!RUN||!confirm('Delete this run from the server? The on-screen copy stays until you close the page.'))return;await fetch('/purge/'+RUN,{method:'POST'});$('chain').textContent='Server data deleted';}
+function dl(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(LOG,null,2)],{type:'application/json'}));a.download='audit-log.json';a.click()}
+init();
+</script></body></html>

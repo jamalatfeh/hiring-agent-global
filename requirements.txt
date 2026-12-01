@@ -1,0 +1,6 @@
+flask
+pdfplumber
+python-docx
+pydantic
+anthropic
+# optional: google-genai (set LLM=gemini)

@@ -1,0 +1,137 @@
+{
+  "common": "common.json",
+  "_note": "DRAFT corridor. Every rule is unverified until counsel signs it off. No processing-time rule: add one only when sourced.",
+  "corridor": {
+    "id": "qatar",
+    "name": "Qatar (health regulator)",
+    "region": "GCC",
+    "regulator_short": "QCHP/MOPH",
+    "target_language": "English",
+    "data_protection": "Qatar PDPL"
+  },
+  "nationality_groups": {
+    "qatar": [
+      "qatari",
+      "qatar"
+    ],
+    "gcc": [
+      "kuwaiti",
+      "kuwait",
+      "bahraini",
+      "bahrain",
+      "omani",
+      "oman",
+      "emirati",
+      "uae",
+      "united arab emirates",
+      "saudi"
+    ],
+    "exempt_groups": [
+      "qatar"
+    ]
+  },
+  "credential_rules": [
+    {
+      "id": "RN-QA-001",
+      "topic": "Primary Source Verification",
+      "requirement": "Qualifications, experience and licence are verified at source before a licence is issued.",
+      "regulator": "Qatar health regulator (confirm current body name)",
+      "source_type": "draft",
+      "source_url": "https://www.moph.gov.qa",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "licence"
+    },
+    {
+      "id": "RN-QA-002",
+      "topic": "Nursing Degree Level",
+      "requirement": "Bachelor-level nursing qualification, or an equivalent assessed by the regulator.",
+      "regulator": "Qatar health regulator",
+      "source_type": "draft",
+      "source_url": "https://www.moph.gov.qa",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "degree"
+    },
+    {
+      "id": "RN-QA-003",
+      "topic": "Clinical Experience",
+      "requirement": "Minimum post-qualification experience may apply. Unsourced, so advisory only.",
+      "regulator": "Qatar health regulator",
+      "source_type": "draft",
+      "source_url": "https://www.moph.gov.qa",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "min_experience",
+      "params": {
+        "min_years": 2,
+        "advisory_only": true,
+        "msg": "confirm the minimum experience rule"
+      }
+    },
+    {
+      "id": "RN-QA-004",
+      "topic": "English Language Evidence",
+      "requirement": "Proof of English proficiency depending on the language of instruction. Exemptions to be confirmed.",
+      "regulator": "Qatar health regulator",
+      "source_type": "draft",
+      "source_url": "https://www.moph.gov.qa",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "language",
+      "params": {
+        "target_language": "English",
+        "exemption_policy": "heuristic"
+      }
+    },
+    {
+      "id": "RN-QA-005",
+      "topic": "Licensing Examination",
+      "requirement": "Regulator licensing examination for nurses.",
+      "regulator": "Qatar health regulator",
+      "source_type": "draft",
+      "source_url": "https://www.moph.gov.qa",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "regulatory_exam",
+      "params": {
+        "pass_msg": "Qatar licensing exam pass stated: verify result",
+        "todo_msg": "Qatar licensing exam still required before licence",
+        "blocker": "Qatar licensing exam not yet passed"
+      }
+    },
+    {
+      "id": "RN-QA-006",
+      "topic": "Good Standing Certificate",
+      "requirement": "Certificate from the home-country regulator, limited validity period to be confirmed.",
+      "regulator": "Qatar health regulator",
+      "source_type": "draft",
+      "source_url": "https://www.moph.gov.qa",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "good_standing",
+      "params": {
+        "max_age_months": 6
+      }
+    }
+  ],
+  "visa_rules": [
+    {
+      "id": "VISA-QA-001",
+      "topic": "Employer-Sponsored Work Visa",
+      "requirement": "Work visa and residence permit are applied for by the employer.",
+      "regulator": "Qatar Ministry of Interior (employer-led process)",
+      "source_type": "draft",
+      "source_url": "https://www.moi.gov.qa",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by."
+    }
+  ]
+}

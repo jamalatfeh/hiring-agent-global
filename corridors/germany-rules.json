@@ -1,0 +1,228 @@
+{
+  "common": "common.json",
+  "_note": "DRAFT corridor. Every rule is unverified until counsel signs it off. Visa applicability depends on recognition_status, so the extraction step must fill it. No processing-time rule: add one only when sourced.",
+  "corridor": {
+    "id": "germany",
+    "name": "Germany",
+    "region": "Europe",
+    "regulator_short": "State authority",
+    "target_language": "German",
+    "data_protection": "GDPR",
+    "uses_recognition_status": true
+  },
+  "nationality_groups": {
+    "de": [
+      "german",
+      "germany"
+    ],
+    "eu": [
+      "eu citizen",
+      "eea",
+      "austrian",
+      "belgian",
+      "bulgarian",
+      "croatian",
+      "cypriot",
+      "czech",
+      "danish",
+      "dutch",
+      "estonian",
+      "finnish",
+      "french",
+      "greek",
+      "hungarian",
+      "irish",
+      "italian",
+      "latvian",
+      "lithuanian",
+      "luxembourg",
+      "maltese",
+      "polish",
+      "portuguese",
+      "romanian",
+      "slovak",
+      "slovenian",
+      "spanish",
+      "swedish",
+      "icelandic",
+      "norwegian",
+      "liechtenstein",
+      "swiss"
+    ],
+    "exempt_groups": [
+      "de",
+      "eu"
+    ]
+  },
+  "credential_rules": [
+    {
+      "id": "RN-DE-001",
+      "topic": "Primary Source Verification",
+      "requirement": "Home-country registration and training documents are checked as part of the recognition procedure.",
+      "regulator": "State recognition authority (varies by Land)",
+      "source_type": "draft",
+      "source_url": "https://www.anerkennung-in-deutschland.de",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "licence"
+    },
+    {
+      "id": "RN-DE-002",
+      "topic": "Nursing Degree Level",
+      "requirement": "Nursing qualification is compared with the German Pflegefachfrau/Pflegefachmann training. Diploma holders are assessed case by case.",
+      "regulator": "State recognition authority",
+      "source_type": "draft",
+      "source_url": "https://www.anerkennung-in-deutschland.de",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "degree",
+      "params": {
+        "diploma_msg": "Diploma only: the authority compares it with German nursing training, equivalence must be assessed"
+      }
+    },
+    {
+      "id": "RN-DE-003",
+      "topic": "Clinical Experience",
+      "requirement": "No statutory minimum experience is assumed for recognition. Sponsoring hospitals often ask for some. Advisory only.",
+      "regulator": "State recognition authority",
+      "source_type": "draft",
+      "source_url": "https://www.make-it-in-germany.com",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "min_experience",
+      "params": {
+        "min_years": 1,
+        "advisory_only": true,
+        "msg": "no statutory minimum assumed, hospitals often expect at least this"
+      }
+    },
+    {
+      "id": "RN-DE-004",
+      "topic": "German Language Evidence",
+      "requirement": "German is needed both to enter and to receive the professional licence. Lawyer to confirm the exact levels and which certificates are accepted.",
+      "regulator": "State recognition authority",
+      "source_type": "draft",
+      "source_url": "https://www.anerkennung-in-deutschland.de",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "language",
+      "params": {
+        "target_language": "German",
+        "exemption_policy": "none",
+        "entry_pathway_min_cefr": "B1",
+        "full_license_cefr": "B2"
+      }
+    },
+    {
+      "id": "RN-DE-005",
+      "topic": "Recognition Decision",
+      "requirement": "Recognition is full (Anerkennungsbescheid) or partial (Defizitbescheid, with an adaptation course or knowledge exam). This fork decides which visa route applies.",
+      "regulator": "State recognition authority",
+      "source_type": "draft",
+      "source_url": "https://www.anerkennung-in-deutschland.de",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "recognition",
+      "params": {
+        "authority": "the state recognition authority"
+      }
+    },
+    {
+      "id": "RN-DE-006",
+      "topic": "Knowledge Exam (Kenntnispruefung)",
+      "requirement": "Required only where recognition is partial and the candidate chooses the exam rather than an adaptation course.",
+      "regulator": "State recognition authority",
+      "source_type": "draft",
+      "source_url": "https://www.anerkennung-in-deutschland.de",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "regulatory_exam",
+      "params": {
+        "only_if_recognition": [
+          "defizitbescheid"
+        ],
+        "pass_msg": "Knowledge exam pass stated: verify result",
+        "todo_msg": "Knowledge exam or adaptation course still required (partial recognition)",
+        "blocker": "Knowledge exam not yet passed"
+      }
+    },
+    {
+      "id": "RN-DE-007",
+      "topic": "Good Standing Certificate",
+      "requirement": "Certificate of good standing or equivalent from the home regulator may be requested.",
+      "regulator": "State recognition authority",
+      "source_type": "draft",
+      "source_url": "https://www.anerkennung-in-deutschland.de",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "good_standing",
+      "params": {
+        "max_age_months": 3
+      }
+    }
+  ],
+  "visa_rules": [
+    {
+      "id": "VISA-DE-001",
+      "topic": "Skilled-Worker Residence Permit (full recognition)",
+      "requirement": "With full recognition and a concrete job offer, a skilled-worker residence permit may apply. Lawyer to confirm the legal basis and conditions.",
+      "regulator": "Federal Government, Make it in Germany",
+      "source_type": "draft",
+      "source_url": "https://www.make-it-in-germany.com",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "params": {
+        "requires": {
+          "recognition_status": [
+            "anerkennungsbescheid"
+          ]
+        }
+      }
+    },
+    {
+      "id": "VISA-DE-002",
+      "topic": "Residence Permit for Recognition Measures (partial recognition)",
+      "requirement": "With partial recognition, a permit for completing a compensation measure may apply. Lawyer to confirm the legal basis, language level and conditions.",
+      "regulator": "Federal Government, Make it in Germany",
+      "source_type": "draft",
+      "source_url": "https://www.make-it-in-germany.com",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "params": {
+        "requires": {
+          "recognition_status": [
+            "defizitbescheid"
+          ]
+        }
+      }
+    },
+    {
+      "id": "VISA-DE-003",
+      "topic": "Philippine Overseas Employment Clearance",
+      "requirement": "Philippine nationals leaving for work need clearance from the Philippine labour-migration agency (DMW) before departure. Lawyer to confirm the current process.",
+      "regulator": "Philippine DMW",
+      "source_type": "draft",
+      "source_url": "https://dmw.gov.ph",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "params": {
+        "requires": {
+          "nationality_contains": [
+            "filipino",
+            "philippine"
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "common": "common.json",
+  "_note": "DRAFT corridor. Every rule is unverified until counsel signs it off. Licensing is by STATE board of nursing, so choose a target state before relying on the output. English exemption uses a narrow country list (credential-review practice) and NOT the wider common list. US employment law restricts how nationality and citizenship status may be used in hiring: counsel must approve the visa flag and the extraction of nationality for this corridor. No processing-time rule: visa waiting times depend on nationality and year and must be sourced.",
+  "corridor": {
+    "id": "usa",
+    "name": "United States",
+    "region": "North America",
+    "regulator_short": "State board / CGFNS",
+    "target_language": "English",
+    "data_protection": "US state privacy laws (varies by state)"
+  },
+  "english_medium_countries": {
+    "_note": "Narrow list for this corridor only. HEURISTIC: a match gives an advisory, never a pass. Counsel to confirm the current list.",
+    "list": [
+      "united kingdom",
+      "uk",
+      "ireland",
+      "canada",
+      "australia",
+      "new zealand",
+      "united states",
+      "usa"
+    ]
+  },
+  "nationality_groups": {
+    "us": [
+      "united states",
+      "american",
+      "usa",
+      "u.s."
+    ],
+    "exempt_groups": [
+      "us"
+    ]
+  },
+  "credential_rules": [
+    {
+      "id": "RN-US-001",
+      "topic": "Credential Evaluation and Verification",
+      "requirement": "Foreign-educated nurses commonly have their education and licence evaluated and verified (for example by CGFNS) and then apply to a state board of nursing. The state is not known from a resume.",
+      "regulator": "State board of nursing / CGFNS",
+      "source_type": "draft",
+      "source_url": "https://www.cgfns.org",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "licence"
+    },
+    {
+      "id": "RN-US-002",
+      "topic": "Nursing Degree Level",
+      "requirement": "Education is compared with US standards by the evaluator and the state board. Diploma-level education may be treated differently.",
+      "regulator": "State board of nursing / CGFNS",
+      "source_type": "draft",
+      "source_url": "https://www.cgfns.org",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "degree",
+      "params": {
+        "diploma_msg": "Diploma only: the evaluator and state board decide equivalence, confirm before outreach"
+      }
+    },
+    {
+      "id": "RN-US-003",
+      "topic": "Clinical Experience (sponsor baseline)",
+      "requirement": "US sponsors often prefer recent acute-care experience. That is a sponsor preference, not a regulator minimum, so advisory only.",
+      "regulator": "Sponsor / employer",
+      "source_type": "draft",
+      "source_url": "https://www.cgfns.org",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "min_experience",
+      "params": {
+        "min_years": 1,
+        "advisory_only": true,
+        "msg": "sponsors often prefer 1-2 years of recent acute-care experience"
+      }
+    },
+    {
+      "id": "RN-US-004",
+      "topic": "English Language Evidence",
+      "requirement": "Foreign-educated nurses usually need an approved English test unless their nursing education was in a small set of English-speaking countries. Education in other countries, even if taught in English, is not assumed to be exempt. Draft detail to confirm: the federal screening requirement (IIRIRA section 343) and the accepted tests and score thresholds (for example IELTS Academic 6.5 overall with 7.0 in speaking). Exempt education countries per current guidance: US, UK, Ireland, Canada (except Quebec), Australia, New Zealand.",
+      "regulator": "State board / CGFNS",
+      "source_type": "draft",
+      "source_url": "https://www.cgfns.org",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by. Philippine education is not exempt even when taught in English.",
+      "check_type": "language",
+      "params": {
+        "target_language": "English",
+        "exemption_policy": "heuristic",
+        "instruction_quote_exempts": false
+      }
+    },
+    {
+      "id": "RN-US-005",
+      "topic": "NCLEX-RN Examination",
+      "requirement": "Registered nurses pass the national licensing examination (NCLEX-RN) before a state licence is issued. Candidates may sit it from abroad in some cases. Draft detail to confirm: the nurse first receives authorization to test from a state board.",
+      "regulator": "NCSBN / state board",
+      "source_type": "draft",
+      "source_url": "https://www.ncsbn.org",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "regulatory_exam",
+      "params": {
+        "pass_msg": "NCLEX-RN pass stated: verify result",
+        "todo_msg": "NCLEX-RN still required before a state licence",
+        "blocker": "NCLEX-RN not yet passed"
+      }
+    },
+    {
+      "id": "RN-US-006",
+      "topic": "Licence Verification / Good Standing",
+      "requirement": "Verification of the home-country licence and good standing is usually part of the evaluation. Validity window to be confirmed.",
+      "regulator": "CGFNS / state board",
+      "source_type": "draft",
+      "source_url": "https://www.cgfns.org",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "good_standing",
+      "params": {
+        "max_age_months": 6
+      }
+    },
+    {
+      "id": "RN-US-007",
+      "topic": "Visa Screen Certificate",
+      "requirement": "Foreign-educated nurses on employment-based visas commonly need a credentials review and screening certificate before the visa is issued. Counsel to confirm the current requirement.",
+      "regulator": "CGFNS / US government",
+      "source_type": "draft",
+      "source_url": "https://www.cgfns.org",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "advisory",
+      "params": {
+        "msg": "confirm credential review and screening certificate requirements for the visa category"
+      }
+    }
+  ],
+  "visa_rules": [
+    {
+      "id": "VISA-US-001",
+      "topic": "Employer-Sponsored Immigrant or Work Visa",
+      "requirement": "Registered nurses are on the Department of Labor Schedule A Group I shortage list, so the employer may file the immigrant petition without labour certification (employment-based third preference). Availability follows the Visa Bulletin by country, and waits can be long. Counsel to confirm the category, prevailing-wage steps and the current wait.",
+      "regulator": "US Department of State",
+      "source_type": "draft",
+      "source_url": "https://travel.state.gov",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by."
+    }
+  ]
+}

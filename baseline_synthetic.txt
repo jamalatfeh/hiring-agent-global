@@ -1,0 +1,7 @@
+6s  rank_mode=rules score + AI explanation  order=['Maria Santos', 'Jose Dela Cruz', 'Ana Reyes', 'Liza Cruz']
+9s  rank_mode=rules score + AI explanation  order=['Maria Santos', 'Jose Dela Cruz', 'Ana Reyes', 'Liza Cruz']
+
+Pairwise agreement with expert expectations: 4/4 = 100%
+Injection detection correct in all runs: True
+Ranking identical across 2/2 completed runs: True
+Audit chain intact: True

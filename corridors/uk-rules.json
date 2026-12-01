@@ -1,0 +1,137 @@
+{
+  "common": "common.json",
+  "_note": "DRAFT corridor. Every rule is unverified until counsel signs it off. No processing-time rule: add one only when sourced.",
+  "corridor": {
+    "id": "uk",
+    "name": "United Kingdom (NMC)",
+    "region": "Europe",
+    "regulator_short": "NMC",
+    "target_language": "English",
+    "data_protection": "UK GDPR"
+  },
+  "nationality_groups": {
+    "uk": [
+      "british",
+      "united kingdom",
+      "uk",
+      "english",
+      "scottish",
+      "welsh"
+    ],
+    "ie": [
+      "irish",
+      "ireland"
+    ],
+    "exempt_groups": [
+      "uk",
+      "ie"
+    ]
+  },
+  "credential_rules": [
+    {
+      "id": "RN-UK-001",
+      "topic": "Primary Source Verification",
+      "requirement": "Identity, qualification and registration are verified as part of the overseas application.",
+      "regulator": "Nursing and Midwifery Council (NMC)",
+      "source_type": "draft",
+      "source_url": "https://www.nmc.org.uk",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "licence"
+    },
+    {
+      "id": "RN-UK-002",
+      "topic": "Nursing Degree Level",
+      "requirement": "Training must meet NMC standards, assessed from the programme content, not only the title.",
+      "regulator": "NMC",
+      "source_type": "draft",
+      "source_url": "https://www.nmc.org.uk",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "degree",
+      "params": {
+        "diploma_msg": "Diploma only: NMC assesses programme content and hours, equivalence must be assessed"
+      }
+    },
+    {
+      "id": "RN-UK-003",
+      "topic": "Clinical Experience",
+      "requirement": "The NMC route is based on training and the competency tests, not a fixed years rule. Employers may ask for experience. Advisory only.",
+      "regulator": "NMC",
+      "source_type": "draft",
+      "source_url": "https://www.nmc.org.uk",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "min_experience",
+      "params": {
+        "min_years": 1,
+        "advisory_only": true,
+        "msg": "no NMC years rule assumed, employers often expect some"
+      }
+    },
+    {
+      "id": "RN-UK-004",
+      "topic": "English Language Evidence",
+      "requirement": "An English test result is required unless the regulator's own exemption route applies. Education country alone is not an exemption.",
+      "regulator": "NMC",
+      "source_type": "draft",
+      "source_url": "https://www.nmc.org.uk",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "language",
+      "params": {
+        "target_language": "English",
+        "exemption_policy": "none"
+      }
+    },
+    {
+      "id": "RN-UK-005",
+      "topic": "Competency Tests (computer-based test and practical exam)",
+      "requirement": "Overseas nurses pass a computer-based test, then a practical clinical exam, before registration.",
+      "regulator": "NMC",
+      "source_type": "draft",
+      "source_url": "https://www.nmc.org.uk",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "regulatory_exam",
+      "params": {
+        "pass_msg": "NMC test pass stated: verify result",
+        "todo_msg": "NMC computer-based test and practical exam still required before registration",
+        "blocker": "NMC competency tests not yet passed"
+      }
+    },
+    {
+      "id": "RN-UK-006",
+      "topic": "Certificate of Good Standing",
+      "requirement": "Evidence of good standing from the home regulator may be required.",
+      "regulator": "NMC",
+      "source_type": "draft",
+      "source_url": "https://www.nmc.org.uk",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "good_standing",
+      "params": {
+        "max_age_months": 6
+      }
+    }
+  ],
+  "visa_rules": [
+    {
+      "id": "VISA-UK-001",
+      "topic": "Health and Care Worker Visa",
+      "requirement": "Requires a job offer from a licensed sponsor and a certificate of sponsorship. Registration is a separate step.",
+      "regulator": "UK Government",
+      "source_type": "draft",
+      "source_url": "https://www.gov.uk/health-care-worker-visa",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by."
+    }
+  ]
+}

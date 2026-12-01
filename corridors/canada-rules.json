@@ -1,0 +1,123 @@
+{
+  "common": "common.json",
+  "_note": "DRAFT corridor. Every rule is unverified until counsel signs it off. Provincial rules differ. Pick one province per rule set before relying on the output. No processing-time rule: add one only when sourced.",
+  "corridor": {
+    "id": "canada",
+    "name": "Canada (NNAS and provincial regulators)",
+    "region": "Canada",
+    "regulator_short": "NNAS/provincial",
+    "target_language": "English",
+    "data_protection": "PIPEDA and provincial privacy law"
+  },
+  "nationality_groups": {
+    "ca": [
+      "canadian",
+      "canada"
+    ],
+    "exempt_groups": [
+      "ca"
+    ]
+  },
+  "credential_rules": [
+    {
+      "id": "RN-CA-001",
+      "topic": "Credential Assessment and Verification",
+      "requirement": "Overseas nurses commonly start with a national credential assessment, then apply to a provincial regulator. Which province is not known from a resume.",
+      "regulator": "National Nursing Assessment Service / provincial regulator",
+      "source_type": "draft",
+      "source_url": "https://www.nnas.ca",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "licence"
+    },
+    {
+      "id": "RN-CA-002",
+      "topic": "Nursing Degree Level",
+      "requirement": "Education is compared with Canadian entry-to-practice standards by the assessment service.",
+      "regulator": "NNAS",
+      "source_type": "draft",
+      "source_url": "https://www.nnas.ca",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "degree"
+    },
+    {
+      "id": "RN-CA-003",
+      "topic": "Recent Practice",
+      "requirement": "Regulators ask for recent practice hours within a recent window. Hours and recency cannot be read reliably from a resume, so advisory only.",
+      "regulator": "Provincial regulator",
+      "source_type": "draft",
+      "source_url": "https://www.nnas.ca",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "advisory",
+      "params": {
+        "msg": "confirm recent practice hours and the recency window with the target province"
+      }
+    },
+    {
+      "id": "RN-CA-004",
+      "topic": "English or French Language Evidence",
+      "requirement": "Language test results are generally required unless an exemption applies. Exemptions vary by province.",
+      "regulator": "Provincial regulator",
+      "source_type": "draft",
+      "source_url": "https://www.nnas.ca",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "language",
+      "params": {
+        "target_language": "English",
+        "exemption_policy": "heuristic"
+      }
+    },
+    {
+      "id": "RN-CA-005",
+      "topic": "Entry-to-Practice Exam",
+      "requirement": "Registered nurses sit the national licensing exam (NCLEX-RN) after assessment.",
+      "regulator": "Provincial regulator",
+      "source_type": "draft",
+      "source_url": "https://www.nnas.ca",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "regulatory_exam",
+      "params": {
+        "pass_msg": "NCLEX-RN pass stated: verify result",
+        "todo_msg": "NCLEX-RN still required before registration",
+        "blocker": "NCLEX-RN not yet passed"
+      }
+    },
+    {
+      "id": "RN-CA-006",
+      "topic": "Good Standing Certificate",
+      "requirement": "Evidence of good standing from every regulator the nurse was registered with.",
+      "regulator": "Provincial regulator",
+      "source_type": "draft",
+      "source_url": "https://www.nnas.ca",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "good_standing",
+      "params": {
+        "max_age_months": 6
+      }
+    }
+  ],
+  "visa_rules": [
+    {
+      "id": "VISA-CA-001",
+      "topic": "Work Permit or Economic Immigration Route",
+      "requirement": "An employer job offer and a federal work-permit or immigration route is needed. The provincial licence is separate. Counsel to confirm the route.",
+      "regulator": "Government of Canada",
+      "source_type": "draft",
+      "source_url": "https://www.canada.ca",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by."
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "_note": "Shared defaults merged into every corridor file in this folder. A corridor file may override any key.",
+  "version": "2026.10.30",
+  "scoring": {
+    "_note": "Employer policy weights. Configurable. Not validated against recruiter judgement.",
+    "skills": 35,
+    "credentials": 35,
+    "experience": 30,
+    "missing_penalty": 10,
+    "verify_penalty": 0
+  },
+  "skill_profiles": {
+    "_note": "Role competency patterns (regex alternatives, case-insensitive). Matched against the resume text. Coverage of 6 patterns = full skills score.",
+    "icu": [
+      "ventilator|ventilation",
+      "crrt|renal replacement|dialysis",
+      "sepsis",
+      "central venous|central line|cvc",
+      "haemodynamic|hemodynamic|arterial line|invasive monitoring",
+      "abg|blood gas",
+      "ecmo",
+      "post-?operative|post-?op",
+      "critical care|intensive care",
+      "acls|bls|resuscitation"
+    ]
+  },
+  "english_medium_countries": {
+    "_note": "HEURISTIC ONLY. A match produces an advisory (confirm instruction language), never a pass.",
+    "list": [
+      "united kingdom",
+      "uk",
+      "ireland",
+      "united states",
+      "usa",
+      "canada",
+      "australia",
+      "new zealand",
+      "india",
+      "nigeria",
+      "ghana",
+      "kenya",
+      "uganda",
+      "south africa",
+      "philippines",
+      "singapore",
+      "zimbabwe",
+      "zambia",
+      "malawi"
+    ]
+  }
+}

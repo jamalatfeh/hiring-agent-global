@@ -1,0 +1,141 @@
+{
+  "common": "common.json",
+  "_note": "DRAFT corridor. Every rule is unverified until counsel signs it off. No processing-time rule: add one only when sourced.",
+  "corridor": {
+    "id": "saudi",
+    "name": "Saudi Arabia (SCFHS)",
+    "region": "GCC",
+    "regulator_short": "SCFHS",
+    "target_language": "English",
+    "data_protection": "Saudi PDPL"
+  },
+  "nationality_groups": {
+    "saudi": [
+      "saudi",
+      "saudi arabian"
+    ],
+    "gcc": [
+      "kuwaiti",
+      "kuwait",
+      "bahraini",
+      "bahrain",
+      "qatari",
+      "qatar",
+      "omani",
+      "oman",
+      "emirati",
+      "uae",
+      "united arab emirates"
+    ],
+    "exempt_groups": [
+      "saudi"
+    ]
+  },
+  "credential_rules": [
+    {
+      "id": "RN-SA-001",
+      "topic": "Primary Source Verification",
+      "requirement": "Qualifications, experience and licence are verified at source before registration (commonly through an approved verification agency).",
+      "regulator": "Saudi Commission for Health Specialties (SCFHS)",
+      "source_type": "draft",
+      "source_url": "https://www.scfhs.org.sa",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "licence"
+    },
+    {
+      "id": "RN-SA-002",
+      "topic": "Nursing Degree Level",
+      "requirement": "Qualification is assessed and classified by the regulator. A bachelor-level nursing degree is the usual expectation for the registered-nurse category; diploma holders are classified differently.",
+      "regulator": "SCFHS",
+      "source_type": "draft",
+      "source_url": "https://www.scfhs.org.sa",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "degree",
+      "params": {
+        "diploma_msg": "Diploma only: SCFHS classifies diploma holders in a different category, confirm the category before outreach"
+      }
+    },
+    {
+      "id": "RN-SA-003",
+      "topic": "Clinical Experience",
+      "requirement": "Regulator or employer may expect recent clinical experience. Treated as a next step, not a penalty, until the exact rule is sourced.",
+      "regulator": "SCFHS",
+      "source_type": "draft",
+      "source_url": "https://www.scfhs.org.sa",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "min_experience",
+      "params": {
+        "min_years": 2,
+        "advisory_only": true,
+        "msg": "confirm the experience expectation for the target classification"
+      }
+    },
+    {
+      "id": "RN-SA-004",
+      "topic": "English Language Evidence",
+      "requirement": "Proof of English proficiency may be requested depending on the language of instruction. Exemption rules to be confirmed.",
+      "regulator": "SCFHS",
+      "source_type": "draft",
+      "source_url": "https://www.scfhs.org.sa",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "language",
+      "params": {
+        "target_language": "English",
+        "exemption_policy": "heuristic"
+      }
+    },
+    {
+      "id": "RN-SA-005",
+      "topic": "Licensing Examination",
+      "requirement": "Regulator licensing examination for nurses before a practice licence is issued.",
+      "regulator": "SCFHS",
+      "source_type": "draft",
+      "source_url": "https://www.scfhs.org.sa",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "regulatory_exam",
+      "params": {
+        "pass_msg": "SCFHS licensing exam pass stated: verify result",
+        "todo_msg": "SCFHS licensing exam still required before a practice licence",
+        "blocker": "SCFHS licensing exam not yet passed"
+      }
+    },
+    {
+      "id": "RN-SA-006",
+      "topic": "Good Standing Certificate",
+      "requirement": "Certificate from the home-country nursing regulator, valid for a limited period. Maximum age to be confirmed.",
+      "regulator": "SCFHS",
+      "source_type": "draft",
+      "source_url": "https://www.scfhs.org.sa",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "good_standing",
+      "params": {
+        "max_age_months": 6
+      }
+    }
+  ],
+  "visa_rules": [
+    {
+      "id": "VISA-SA-001",
+      "topic": "Employer-Sponsored Work Visa",
+      "requirement": "Work visa and residence permit are applied for by a licensed Saudi employer. Professional registration is usually needed before the work permit completes.",
+      "regulator": "Saudi government (employer-led process)",
+      "source_type": "draft",
+      "source_url": "https://qiwa.sa",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by."
+    }
+  ]
+}

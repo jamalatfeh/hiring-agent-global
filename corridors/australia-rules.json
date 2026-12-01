@@ -1,0 +1,128 @@
+{
+  "common": "common.json",
+  "_note": "DRAFT corridor. Every rule is unverified until counsel signs it off. No processing-time rule: add one only when sourced.",
+  "corridor": {
+    "id": "australia",
+    "name": "Australia (NMBA / AHPRA)",
+    "region": "Australia",
+    "regulator_short": "NMBA/AHPRA",
+    "target_language": "English",
+    "data_protection": "Australian Privacy Act"
+  },
+  "nationality_groups": {
+    "au": [
+      "australian",
+      "australia"
+    ],
+    "nz": [
+      "new zealander",
+      "new zealand"
+    ],
+    "exempt_groups": [
+      "au",
+      "nz"
+    ]
+  },
+  "credential_rules": [
+    {
+      "id": "RN-AU-001",
+      "topic": "Registration and Identity Verification",
+      "requirement": "Registration through AHPRA with identity and qualification checks.",
+      "regulator": "NMBA / AHPRA",
+      "source_type": "draft",
+      "source_url": "https://www.nursingmidwiferyboard.gov.au",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "licence"
+    },
+    {
+      "id": "RN-AU-002",
+      "topic": "Nursing Degree Level",
+      "requirement": "Qualification assessed against Australian standards through an approved assessment route.",
+      "regulator": "NMBA / AHPRA",
+      "source_type": "draft",
+      "source_url": "https://www.nursingmidwiferyboard.gov.au",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "degree"
+    },
+    {
+      "id": "RN-AU-003",
+      "topic": "Recency of Practice",
+      "requirement": "The board expects recent practice hours within a recent period. Hours cannot be read reliably from a resume, so advisory only.",
+      "regulator": "NMBA / AHPRA",
+      "source_type": "draft",
+      "source_url": "https://www.nursingmidwiferyboard.gov.au",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "advisory",
+      "params": {
+        "msg": "confirm recency of practice hours with the board"
+      }
+    },
+    {
+      "id": "RN-AU-004",
+      "topic": "English Language Evidence",
+      "requirement": "English test result required unless the board's English-language rules provide an exemption. Exemptions to be confirmed.",
+      "regulator": "NMBA / AHPRA",
+      "source_type": "draft",
+      "source_url": "https://www.nursingmidwiferyboard.gov.au",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "language",
+      "params": {
+        "target_language": "English",
+        "exemption_policy": "heuristic"
+      }
+    },
+    {
+      "id": "RN-AU-005",
+      "topic": "Competency Assessment",
+      "requirement": "Overseas nurses may need an outcomes-based assessment or other approved competency route before registration.",
+      "regulator": "NMBA / AHPRA",
+      "source_type": "draft",
+      "source_url": "https://www.nursingmidwiferyboard.gov.au",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "regulatory_exam",
+      "params": {
+        "pass_msg": "Competency assessment pass stated: verify result",
+        "todo_msg": "Competency assessment may still be required before registration",
+        "blocker": "Competency assessment not yet completed"
+      }
+    },
+    {
+      "id": "RN-AU-006",
+      "topic": "Good Standing Certificate",
+      "requirement": "Evidence of good standing from the home regulator.",
+      "regulator": "NMBA / AHPRA",
+      "source_type": "draft",
+      "source_url": "https://www.nursingmidwiferyboard.gov.au",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by.",
+      "check_type": "good_standing",
+      "params": {
+        "max_age_months": 6
+      }
+    }
+  ],
+  "visa_rules": [
+    {
+      "id": "VISA-AU-001",
+      "topic": "Employer-Sponsored Skilled Visa",
+      "requirement": "Requires an approved employer sponsor and a current skilled-visa subclass. Counsel to confirm the subclass and conditions.",
+      "regulator": "Australian Department of Home Affairs",
+      "source_type": "draft",
+      "source_url": "https://immi.homeaffairs.gov.au",
+      "last_verified": null,
+      "verified_by": null,
+      "todo": "DRAFT. Counsel or a named regulator contact must check this against the official page, deep-link source_url, then set source_type official, last_verified and verified_by."
+    }
+  ]
+}

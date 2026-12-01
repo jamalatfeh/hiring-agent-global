@@ -1,0 +1,11 @@
+{
+  "_note": "Counsel sign-off is a data change. List a rule id here in the same commit that sets last_verified and verified_by on it.",
+  "uae": [
+    "RN-DXB-001",
+    "RN-DXB-002",
+    "RN-DXB-005",
+    "RN-DXB-006",
+    "VISA-DXB-001",
+    "VISA-DXB-002"
+  ]
+}
