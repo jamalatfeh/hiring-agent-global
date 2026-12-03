@@ -1,5 +1,3 @@
-# In your repo root
-cat > requirements.txt <<'EOF'
 flask
 pdfplumber
 python-docx
@@ -8,7 +6,3 @@ anthropic
 google-genai
 gunicorn
 EOF
-
-git add requirements.txt
-git commit -m "add gunicorn and google-genai to requirements"
-git push
