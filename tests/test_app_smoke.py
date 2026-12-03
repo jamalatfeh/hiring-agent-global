@@ -1,6 +1,9 @@
 """End-to-end smoke test of app.py with a stubbed LLM (no network, no API key).  python -m pytest tests/test_app_smoke.py -q"""
 import os, sys, json, types, queue, threading, time
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, ROOT)
+# The stub replaces the `anthropic` package, so the app must use the Claude code path. If the shell has LLM=gemini
+# (as when running eval.py against Gemini), the app would call the real Gemini API: slow, flaky and not a unit test.
+os.environ["LLM"] = "claude"; os.environ.pop("BLEND_MODEL_SKILLS", None); os.environ.pop("RATE_SLEEP", None)
 
 RESUME = ("Maria Santos\nRN, 6 years, ICU 4 years. Ventilator, CRRT, sepsis, central line, ABG, critical care, ACLS.\n"
           "BSN Nursing, University of Santo Tomas. PRC licence active. Goethe B2 certificate. Filipino citizen.\n") * 2
@@ -88,3 +91,14 @@ def test_blend_flag_with_model_failure_says_rules_only(monkeypatch):
     monkeypatch.setattr(app, "ask", flaky)
     ev = run("uae")
     assert ev["rank_mode"] == "rules only" and ev["candidates"][0]["rank_mode"] == "rules only"
+
+def test_client_that_rejects_temperature_still_works(monkeypatch):
+    # Seen on a real install: Messages.create() got an unexpected keyword argument 'temperature'
+    calls = []
+    class NoTemp:
+        def create(self, model, max_tokens, system, messages):
+            calls.append(1)
+            return types.SimpleNamespace(content=[types.SimpleNamespace(text=json.dumps(_reply(system, messages[0]["content"])))])
+    monkeypatch.setattr(app, "client", types.SimpleNamespace(messages=NoTemp()))
+    ev = run("uae")
+    assert ev["candidates"] and calls
